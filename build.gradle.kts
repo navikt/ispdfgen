@@ -13,7 +13,7 @@ application {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
 dependencies {
@@ -78,6 +78,9 @@ tasks {
     }
 
     shadowJar {
+        filesMatching("META-INF/*.kotlin_module") {
+            duplicatesStrategy = DuplicatesStrategy.WARN
+        }
         filesMatching("META-INF/services/**") {
             duplicatesStrategy = DuplicatesStrategy.WARN
         }
